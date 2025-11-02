@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <title>Aprendiendo Óptica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Espejos: Guía Interactiva</h1>
+
+<section id="concavo-section">
+    <h2>1. Espejos Cóncavos</h2>
+    <p>Un espejo cóncavo tiene la superficie reflectante curvada hacia adentro. Vamos a ver cómo funciona.</p>
+
+    <h3>Las Partes del Espejo</h3>
+    <p>Primero, conozcamos las partes clave:</p>
+    <canvas id="concavoPartsCanvas" width="800" height="250"></canvas>
+
+    <h3>Los Rayos Principales</h3>
+    <p>Usamos 3 rayos "notables" para saber dónde se forma la imagen. ¡Veámoslos uno por uno!</p>
+
+    <h4>Rayo 1: Paralelo al Foco</h4>
+    <p>Un rayo que viaja <strong>paralelo</strong> al eje principal, se refleja pasando por el <strong>Foco (F)</strong>.</p>
+    <canvas id="concavoRay1Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 2: Del Foco al Paralelo</h4>
+    <p>Un rayo que pasa por el <strong>Foco (F)</strong>, se refleja saliendo <strong>paralelo</strong> al eje principal.</p>
+    <canvas id="concavoRay2Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 3: Hacia el Vértice</h4>
+    <p>Un rayo que apunta al <strong>Vértice (V)</strong>, se refleja con el <strong>mismo ángulo</strong> con el que llegó (como una pelota rebotando en el suelo).</p>
+    <canvas id="concavoRay3Canvas" width="800" height="250"></canvas>
+
+    <h3>Simulación Completa</h3>
+    <p>¡Ahora juntemos todo! Mueve los controles para ver cómo se forma la imagen.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="objectPosition">Posición del Objeto (do):</label>
+            <input type="range" id="objectPosition" min="-450" max="-10" value="-350">
+            <span id="objectPosLabel">-350 px</span>
+        </div>
+        <div class="control-group">
+            <label for="objectHeight">Altura del Objeto (ho):</label>
+            <input type="range" id="objectHeight" min="10" max="150" value="80">
+            <span id="objectHeightLabel">80 px</span>
+        </div>
+        <div class="control-group">
+            <label for="focalLength">Distancia Focal (f):</label>
+            <input type="range" id="focalLength" min="-250" max="-50" value="-150">
+            <span id="focalLengthLabel">-150 px</span>
+        </div>
+    </div>
+    <canvas id="concavoSimCanvas" width="800" height="400"></canvas>
+
+</section>
+
+<section id="convexo-section">
+    <h2>2. Espejos Convexos</h2>
+    <p>Un espejo convexo tiene la superficie reflectante curvada hacia afuera. Esto hace que los rayos de luz diverjan (se separen).</p>
+
+    <h3>Las Partes del Espejo</h3>
+    <p>Las partes son las mismas, pero el Foco (F) y el Centro (C) ahora están <strong>detrás</strong> del espejo. Son "virtuales".</p>
+    <canvas id="convexoPartsCanvas" width="800" height="250"></canvas>
+
+    <h3>Los Rayos Principales</h3>
+    <p>Los rayos rebotan "como si" vinieran del foco virtual.</p>
+
+    <h4>Rayo 1: Paralelo -> "Desde" el Foco</h4>
+    <p>Un rayo <strong>paralelo</strong> al eje se refleja <strong>COMO SI</strong> viniera del <strong>Foco (F)</strong> virtual.</p>
+    <canvas id="convexoRay1Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 2: "Hacia" el Foco -> Paralelo</h4>
+    <p>Un rayo que viaja <strong>en dirección</strong> al <strong>Foco (F)</strong> virtual, se refleja saliendo <strong>paralelo</strong>.</p>
+    <canvas id="convexoRay2Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 3: Hacia el Vértice</h4>
+    <p>Este rayo es idéntico: el ángulo con el que llega al Vértice (V) es igual al ángulo con el que se va.</p>
+    <canvas id="convexoRay3Canvas" width="800" height="250"></canvas>
+
+    <h3>Simulación Completa</h3>
+    <p>Observa que en un espejo convexo, la imagen <strong>siempre</strong> es virtual, derecha y más pequeña.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="convexObjectPosition">Posición del Objeto (do):</label>
+            <input type="range" id="convexObjectPosition" min="-450" max="-10" value="-200">
+            <span id="convexObjectPosLabel">-200 px</span>
+        </div>
+        <div class="control-group">
+            <label for="convexObjectHeight">Altura del Objeto (ho):</label>
+            <input type="range" id="convexObjectHeight" min="10" max="150" value="100">
+            <span id="convexObjectHeightLabel">100 px</span>
+        </div>
+        <div class="control-group">
+            <label for="convexFocalLength">Distancia Focal (f):</label>
+            <input type="range" id="convexFocalLength" min="50" max="250" value="150">
+            <span id="convexFocalLengthLabel">150 px</span>
+        </div>
+    </div>
+    <canvas id="convexoSimCanvas" width="800" height="400"></canvas>
+</section>
+
+<script src="optics.js"></script>
+</body>
+</html>

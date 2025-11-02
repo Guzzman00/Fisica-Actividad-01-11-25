@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    padding: 20px;
+}
+
+h1, h2, h3, h4 {
+    color: #005a9c; /* Un tono de azul */
+}
+
+canvas {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    display: block; /* Asegura que ocupe su propia línea */
+    margin-top: 10px;
+}
+
+section {
+    background-color: #eef;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+/* Estilos para los controles */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre cada control */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    max-width: 800px; /* Mismo ancho que el canvas */
+    box-sizing: border-box; /* Asegura que el padding no lo haga más ancho */
+}
+
+.control-group {
+    display: grid;
+    grid-template-columns: 200px 1fr 100px; /* Col: Etiqueta | Slider | Valor */
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group label {
+    font-weight: bold;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+}
