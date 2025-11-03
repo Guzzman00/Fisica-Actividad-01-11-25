@@ -6,7 +6,7 @@
 </head>
 <body>
 
-<h1>Espejos: Guía Interactiva</h1>
+<h1>Guía Interactiva de Óptica</h1>
 
 <section id="concavo-section">
     <h2>1. Espejos Cóncavos</h2>
@@ -100,6 +100,99 @@
     </div>
     <canvas id="convexoSimCanvas" width="800" height="400"></canvas>
 </section>
+
+<section id="biconvexo-section">
+    <h2>3. Lentes Convergentes (Biconvexas)</h2>
+    <p>Una lente biconvexa (gruesa en el centro) hace que los rayos de luz paralelos converjan (se junten) en un punto.</p>
+
+    <h3>Las Partes de la Lente</h3>
+    <p>Tiene dos focos, uno a cada lado, y un Centro Óptico (O).</p>
+    <canvas id="biconvexoPartsCanvas" width="800" height="250"></canvas>
+
+    <h3>Los Rayos Principales</h3>
+    <p>Usamos 3 rayos "notables" para encontrar la imagen.</p>
+
+    <h4>Rayo 1: Paralelo -> Foco</h4>
+    <p>Un rayo <strong>paralelo</strong> al eje, se refracta (atraviesa la lente) pasando por el <strong>Foco Imagen (F')</strong>.</p>
+    <canvas id="biconvexoRay1Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 2: Foco Objeto -> Paralelo</h4>
+    <p>Un rayo que pasa por el <strong>Foco Objeto (F)</strong>, se refracta saliendo <strong>paralelo</strong> al eje.</p>
+    <canvas id="biconvexoRay2Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 3: Hacia el Centro Óptico</h4>
+    <p>Un rayo que apunta al <strong>Centro Óptico (O)</strong>, pasa <strong>directamente</strong> sin desviarse.</p>
+    <canvas id="biconvexoRay3Canvas" width="800" height="250"></canvas>
+
+    <h3>Simulación Completa</h3>
+    <p>Mueve los controles. Si el objeto está más lejos que el foco (F), la imagen es <strong>real e invertida</strong>. Si está más cerca, es <strong>virtual y derecha</strong>.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="biconvexObjectPosition">Posición del Objeto (do):</label>
+            <input type="range" id="biconvexObjectPosition" min="-450" max="-10" value="-300">
+            <span id="biconvexObjectPosLabel">-300 px</span>
+        </div>
+        <div class="control-group">
+            <label for="biconvexObjectHeight">Altura del Objeto (ho):</label>
+            <input type="range" id="biconvexObjectHeight" min="10" max="150" value="80">
+            <span id="biconvexObjectHeightLabel">80 px</span>
+        </div>
+        <div class="control-group">
+            <label for="biconvexFocalLength">Distancia Focal (f):</label>
+            <input type="range" id="biconvexFocalLength" min="50" max="250" value="150">
+            <span id="biconvexFocalLengthLabel">150 px</span>
+        </div>
+    </div>
+    <canvas id="biconvexoSimCanvas" width="800" height="400"></canvas>
+</section>
+
+<section id="biconcavo-section">
+    <h2>4. Lentes Divergentes (Bicóncavas)</h2>
+    <p>Una lente bicóncava (delgada en el centro) hace que los rayos de luz paralelos diverjan (se separen).</p>
+
+    <h3>Las Partes de la Lente</h3>
+    <p>Los focos son "virtuales", ya que los rayos no pasan realmente por ellos.</p>
+    <canvas id="biconcavoPartsCanvas" width="800" height="250"></canvas>
+
+    <h3>Los Rayos Principales</h3>
+    <p>Los rayos se refractan "como si" vinieran de los focos virtuales.</p>
+
+    <h4>Rayo 1: Paralelo -> "Desde" Foco Imagen (F')</h4>
+    <p>Un rayo <strong>paralelo</strong> al eje se refracta <strong>COMO SI</strong> viniera del <strong>Foco Imagen (F')</strong> (el foco del mismo lado que el objeto).</p>
+    <canvas id="biconcavoRay1Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 2: "Hacia" Foco Objeto (F) -> Paralelo</h4>
+    <p>Un rayo que viaja <strong>en dirección</strong> al <strong>Foco Objeto (F)</strong> (el foco del lado opuesto), se refracta saliendo <strong>paralelo</strong>.</p>
+    <canvas id="biconcavoRay2Canvas" width="800" height="250"></canvas>
+
+    <h4>Rayo 3: Hacia el Centro Óptico</h4>
+    <p>Igual que antes: un rayo que apunta al <strong>Centro Óptico (O)</strong>, pasa <strong>directamente</strong> sin desviarse.</p>
+    <canvas id="biconcavoRay3Canvas" width="800" height="250"></canvas>
+
+    <h3>Simulación Completa</h3>
+    <p>Observa que en una lente divergente, la imagen <strong>siempre</strong> es virtual, derecha y más pequeña.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="biconcavoObjectPosition">Posición del Objeto (do):</label>
+            <input type="range" id="biconcavoObjectPosition" min="-450" max="-10" value="-200">
+            <span id="biconcavoObjectPosLabel">-200 px</span>
+        </div>
+        <div class="control-group">
+            <label for="biconcavoObjectHeight">Altura del Objeto (ho):</label>
+            <input type="range" id="biconcavoObjectHeight" min="10" max="150" value="100">
+            <span id="biconcavoObjectHeightLabel">100 px</span>
+        </div>
+        <div class="control-group">
+            <label for="biconcavoFocalLength">Distancia Focal (f):</label>
+            <input type="range" id="biconcavoFocalLength" min="-250" max="-50" value="-150">
+            <span id="biconcavoFocalLengthLabel">-150 px</span>
+        </div>
+    </div>
+    <canvas id="biconcavoSimCanvas" width="800" height="400"></canvas>
+</section>
+
 
 <script src="optics.js"></script>
 </body>

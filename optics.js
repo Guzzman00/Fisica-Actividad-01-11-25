@@ -117,6 +117,7 @@ window.onload = function() {
             drawPoint(simCtx, 'F', vertexX + focalLength, principalAxis, 'blue');
             drawPoint(simCtx, 'C', vertexX + 2 * focalLength, principalAxis, 'red');
 
+            // Ecuación de Espejos (la que tenías)
             let imagePosition = 1 / (1 / focalLength - 1 / objectPosition);
             let magnification = -imagePosition / objectPosition;
             let imageHeight = magnification * objectHeight;
@@ -124,8 +125,9 @@ window.onload = function() {
             let objX = vertexX + objectPosition;
             drawArrow(simCtx, objX, principalAxis, objX, principalAxis - objectHeight, 'green');
             drawAllRays(simCtx, objX, principalAxis - objectHeight, vertexX + imagePosition, principalAxis - imageHeight, vertexX, principalAxis, focalLength);
-            let color = (imagePosition > 0) ? '#E67E22' : 'orange';
-            drawArrow(simCtx, vertexX + imagePosition, principalAxis, vertexX + imagePosition, principalAxis - imageHeight, color, (imagePosition > 0));
+            let isVirtual = (imagePosition > 0);
+            let color = isVirtual ? '#E67E22' : 'orange';
+            drawArrow(simCtx, vertexX + imagePosition, principalAxis, vertexX + imagePosition, principalAxis - imageHeight, color, isVirtual);
 
             objPosLabel.textContent = `${objectPosition} px`;
             objHeightLabel.textContent = `${objectHeight} px`;
@@ -141,14 +143,11 @@ window.onload = function() {
     // ===========================================
     // --- COMIENZA SECCIÓN 2: ESPEJO CONVEXO ---
     // ===========================================
-    // **NOTA: Se cambió v_x de 0.6 a 0.5 para moverlo a la izquierda**
-
-    // --- SECCIÓN 2.1: PARTES DEL ESPEJO CONVEXO ---
     const convexoPartsCanvas = document.getElementById('convexoPartsCanvas');
     if (convexoPartsCanvas) {
         const partsCtx = convexoPartsCanvas.getContext('2d');
         const p_axis = convexoPartsCanvas.height / 2;
-        const v_x = convexoPartsCanvas.width * 0.5; // <-- CORRECCIÓN AQUÍ
+        const v_x = convexoPartsCanvas.width * 0.5;
         const f_len = 150; // Positivo para convexo
         const c_rad = f_len * 2;
 
@@ -164,7 +163,7 @@ window.onload = function() {
     if (convexoRay1Canvas) {
         const ray1Ctx = convexoRay1Canvas.getContext('2d');
         const p_axis = convexoRay1Canvas.height / 2;
-        const v_x = convexoRay1Canvas.width * 0.5; // <-- CORRECCIÓN AQUÍ
+        const v_x = convexoRay1Canvas.width * 0.5;
         const f_len = 150; // Positivo
         const obj_pos = -200;
         const obj_h = 100;
@@ -180,11 +179,8 @@ window.onload = function() {
 
         const y_at_mirror_convex_ray1 = objY;
 
-        // 1. Incidente (paralelo)
         drawArrow(ray1Ctx, objX, objY, v_x, y_at_mirror_convex_ray1, 'red');
-        // 2. Extensión virtual (punteada, desde el espejo HACIA el foco)
         drawArrow(ray1Ctx, v_x, y_at_mirror_convex_ray1, focusX, p_axis, 'red', true);
-        // 3. Reflejado (real, se va "como si" viniera del foco)
         let m = (p_axis - y_at_mirror_convex_ray1) / (focusX - v_x);
         let y_at_edge = m * (0 - v_x) + y_at_mirror_convex_ray1;
         drawArrow(ray1Ctx, v_x, y_at_mirror_convex_ray1, 0, y_at_edge, 'red');
@@ -195,7 +191,7 @@ window.onload = function() {
     if (convexoRay2Canvas) {
         const ray2Ctx = convexoRay2Canvas.getContext('2d');
         const p_axis = convexoRay2Canvas.height / 2;
-        const v_x = convexoRay2Canvas.width * 0.5; // <-- CORRECCIÓN AQUÍ
+        const v_x = convexoRay2Canvas.width * 0.5;
         const f_len = 150; // Positivo
         const obj_pos = -200;
         const obj_h = 100;
@@ -211,7 +207,7 @@ window.onload = function() {
 
         let m_inc = (objY - p_axis) / (objX - focusX);
         let y_at_mirror = m_inc * (v_x - objX) + objY;
-        drawArrow(ray2Ctx, objX, objY, v_x, y_at_mirror, 'blue'); // Incidente (hasta el espejo)
+        drawArrow(ray2Ctx, objX, objY, v_x, y_at_mirror, 'blue');
         drawArrow(ray2Ctx, v_x, y_at_mirror, focusX, p_axis, 'blue', true);
         drawArrow(ray2Ctx, v_x, y_at_mirror, 0, y_at_mirror, 'blue');
     }
@@ -221,7 +217,7 @@ window.onload = function() {
     if (convexoRay3Canvas) {
         const ray3Ctx = convexoRay3Canvas.getContext('2d');
         const p_axis = convexoRay3Canvas.height / 2;
-        const v_x = convexoRay3Canvas.width * 0.5; // <-- CORRECCIÓN AQUÍ
+        const v_x = convexoRay3Canvas.width * 0.5;
         const obj_pos = -200;
         const obj_h = 100;
 
@@ -233,17 +229,12 @@ window.onload = function() {
         const objX = v_x + obj_pos;
         const objY = p_axis - obj_h;
 
-        // 1. Incidente (al vértice)
         drawArrow(ray3Ctx, objX, objY, v_x, p_axis, 'purple');
-
-        // 2. Reflejado (simétrico)
         let y_reflected_target = p_axis + (p_axis - objY);
         let x_reflected_target = v_x + (v_x - objX);
         let m = (y_reflected_target - p_axis) / (x_reflected_target - v_x);
         let y_at_edge = m * (0 - v_x) + p_axis;
         drawArrow(ray3Ctx, v_x, p_axis, 0, y_at_edge, 'purple');
-
-        // 3. Extensión virtual (punteada)
         let y_at_edge_virt = m * (convexoRay3Canvas.width - v_x) + p_axis;
         drawArrow(ray3Ctx, v_x, p_axis, convexoRay3Canvas.width, y_at_edge_virt, 'purple', true);
     }
@@ -260,7 +251,7 @@ window.onload = function() {
     if (convexSimCanvas) {
         const simCtx = convexSimCanvas.getContext('2d');
         const principalAxis = convexSimCanvas.height / 2;
-        const vertexX = convexSimCanvas.width * 0.5; // <-- CORRECCIÓN AQUÍ
+        const vertexX = convexSimCanvas.width * 0.5;
 
         function drawConvexSimulation() {
             let objectPosition = parseFloat(convexObjPosSlider.value);
@@ -273,6 +264,7 @@ window.onload = function() {
             drawPoint(simCtx, 'F', vertexX + focalLength, principalAxis, 'blue');
             drawPoint(simCtx, 'C', vertexX + 2 * focalLength, principalAxis, 'red');
 
+            // Ecuación de Espejos (la que tenías)
             let imagePosition = 1 / (1 / focalLength - 1 / objectPosition);
             let magnification = -imagePosition / objectPosition;
             let imageHeight = magnification * objectHeight;
@@ -292,6 +284,297 @@ window.onload = function() {
         convexFocalLenSlider.addEventListener('input', drawConvexSimulation);
         drawConvexSimulation();
     }
+
+
+    // ===================================================
+    // --- COMIENZA SECCIÓN 3: LENTE BICONVEXA (NUEVA) ---
+    // ===================================================
+
+    // --- SECCIÓN 3.1: PARTES LENTE BICONVEXA ---
+    const biconvexoPartsCanvas = document.getElementById('biconvexoPartsCanvas');
+    if (biconvexoPartsCanvas) {
+        const partsCtx = biconvexoPartsCanvas.getContext('2d');
+        const p_axis = biconvexoPartsCanvas.height / 2;
+        const c_x = biconvexoPartsCanvas.width / 2; // Centro de la lente
+        const f_len = 150; // Positivo para convergente
+
+        drawPrincipalAxis(partsCtx, biconvexoPartsCanvas, p_axis);
+        drawBiconvexLens(partsCtx, c_x, p_axis, biconvexoPartsCanvas.height * 0.9);
+        drawPoint(partsCtx, "F (Foco Objeto)", c_x - f_len, p_axis, 'blue');
+        drawPoint(partsCtx, "F' (Foco Imagen)", c_x + f_len, p_axis, 'red');
+        drawPoint(partsCtx, 'O (Centro Óptico)', c_x, p_axis, 'black');
+    }
+
+    // --- SECCIÓN 3.2: RAYO BICONVEXO 1 (PARALELO -> FOCO) ---
+    const biconvexoRay1Canvas = document.getElementById('biconvexoRay1Canvas');
+    if (biconvexoRay1Canvas) {
+        const ray1Ctx = biconvexoRay1Canvas.getContext('2d');
+        const p_axis = biconvexoRay1Canvas.height / 2;
+        const c_x = biconvexoRay1Canvas.width / 2;
+        const f_len = 150;
+        const obj_pos = -250;
+        const obj_h = 80;
+
+        drawPrincipalAxis(ray1Ctx, biconvexoRay1Canvas, p_axis);
+        drawBiconvexLens(ray1Ctx, c_x, p_axis, biconvexoRay1Canvas.height * 0.9);
+        drawPoint(ray1Ctx, "F'", c_x + f_len, p_axis, 'red');
+        drawArrow(ray1Ctx, c_x + obj_pos, p_axis, c_x + obj_pos, p_axis - obj_h, 'green');
+
+        const objX = c_x + obj_pos;
+        const objY = p_axis - obj_h;
+        const focusX_far = c_x + f_len;
+
+        drawArrow(ray1Ctx, objX, objY, c_x, objY, 'red'); // Incidente
+        drawArrow(ray1Ctx, c_x, objY, focusX_far, p_axis, 'red'); // Refractado
+        drawRayLine(ray1Ctx, c_x, objY, focusX_far, p_axis, 'red', false, biconvexoRay1Canvas.width); // Extensión
+    }
+
+    // --- SECCIÓN 3.3: RAYO BICONVEXO 2 (FOCO -> PARALELO) ---
+    const biconvexoRay2Canvas = document.getElementById('biconvexoRay2Canvas');
+    if (biconvexoRay2Canvas) {
+        const ray2Ctx = biconvexoRay2Canvas.getContext('2d');
+        const p_axis = biconvexoRay2Canvas.height / 2;
+        const c_x = biconvexoRay2Canvas.width / 2;
+        const f_len = 150;
+        const obj_pos = -250;
+        const obj_h = 80;
+
+        drawPrincipalAxis(ray2Ctx, biconvexoRay2Canvas, p_axis);
+        drawBiconvexLens(ray2Ctx, c_x, p_axis, biconvexoRay2Canvas.height * 0.9);
+        drawPoint(ray2Ctx, "F", c_x - f_len, p_axis, 'blue');
+        drawArrow(ray2Ctx, c_x + obj_pos, p_axis, c_x + obj_pos, p_axis - obj_h, 'green');
+
+        const objX = c_x + obj_pos;
+        const objY = p_axis - obj_h;
+        const focusX_near = c_x - f_len;
+
+        let m = (objY - p_axis) / (objX - focusX_near);
+        let y_at_lens = m * (c_x - objX) + objY;
+
+        drawArrow(ray2Ctx, objX, objY, c_x, y_at_lens, 'blue'); // Incidente
+        drawArrow(ray2Ctx, c_x, y_at_lens, biconvexoRay2Canvas.width, y_at_lens, 'blue'); // Refractado
+    }
+
+    // --- SECCIÓN 3.4: RAYO BICONVEXO 3 (CENTRO) ---
+    const biconvexoRay3Canvas = document.getElementById('biconvexoRay3Canvas');
+    if (biconvexoRay3Canvas) {
+        const ray3Ctx = biconvexoRay3Canvas.getContext('2d');
+        const p_axis = biconvexoRay3Canvas.height / 2;
+        const c_x = biconvexoRay3Canvas.width / 2;
+        const obj_pos = -250;
+        const obj_h = 80;
+
+        drawPrincipalAxis(ray3Ctx, biconvexoRay3Canvas, p_axis);
+        drawBiconvexLens(ray3Ctx, c_x, p_axis, biconvexoRay3Canvas.height * 0.9);
+        drawPoint(ray3Ctx, 'O', c_x, p_axis, 'black');
+        drawArrow(ray3Ctx, c_x + obj_pos, p_axis, c_x + obj_pos, p_axis - obj_h, 'green');
+
+        const objX = c_x + obj_pos;
+        const objY = p_axis - obj_h;
+
+        drawArrow(ray3Ctx, objX, objY, c_x, p_axis, 'purple'); // Incidente
+        drawRayLine(ray3Ctx, objX, objY, c_x, p_axis, 'purple', false, biconvexoRay3Canvas.width); // Extensión
+    }
+
+    // --- SECCIÓN 3.5: SIMULACIÓN BICONVEXA ---
+    const biconvexSimCanvas = document.getElementById('biconvexoSimCanvas');
+    const biconvexObjPosSlider = document.getElementById('biconvexObjectPosition');
+    const biconvexObjHeightSlider = document.getElementById('biconvexObjectHeight');
+    const biconvexFocalLenSlider = document.getElementById('biconvexFocalLength');
+    const biconvexObjPosLabel = document.getElementById('biconvexObjectPosLabel');
+    const biconvexObjHeightLabel = document.getElementById('biconvexObjectHeightLabel');
+    const biconvexFocalLenLabel = document.getElementById('biconvexFocalLengthLabel');
+
+    if (biconvexSimCanvas) {
+        const simCtx = biconvexSimCanvas.getContext('2d');
+        const principalAxis = biconvexSimCanvas.height / 2;
+        const centerX = biconvexSimCanvas.width / 2; // Centro de la lente
+
+        function drawBiconvexSimulation() {
+            let objectPosition = parseFloat(biconvexObjPosSlider.value);
+            let objectHeight = parseFloat(biconvexObjHeightSlider.value);
+            let focalLength = parseFloat(biconvexFocalLenSlider.value); // Positivo
+
+            simCtx.clearRect(0, 0, biconvexSimCanvas.width, biconvexSimCanvas.height);
+            drawPrincipalAxis(simCtx, biconvexSimCanvas, principalAxis);
+            drawBiconvexLens(simCtx, centerX, principalAxis, biconvexSimCanvas.height * 0.95);
+            drawPoint(simCtx, 'F', centerX - focalLength, principalAxis, 'blue');
+            drawPoint(simCtx, "F'", centerX + focalLength, principalAxis, 'red');
+
+            // --- ECUACIÓN DE LENTES DELGADAS ---
+            let imagePosition = 1 / (1 / focalLength + 1 / objectPosition);
+            // Corrección de magnificación (quitamos el -)
+            let magnification = imagePosition / objectPosition;
+            let imageHeight = magnification * objectHeight;
+
+            let objX = centerX + objectPosition;
+            let imgX = centerX + imagePosition;
+            let imgY = principalAxis - imageHeight;
+
+            drawArrow(simCtx, objX, principalAxis, objX, principalAxis - objectHeight, 'green');
+            drawAllBiconvexRays(simCtx, objX, principalAxis - objectHeight, imgX, imgY, centerX, principalAxis, focalLength);
+
+            let isVirtual = (imagePosition < 0);
+            drawArrow(simCtx, imgX, principalAxis, imgX, imgY, 'orange', isVirtual);
+
+            biconvexObjPosLabel.textContent = `${objectPosition} px`;
+            biconvexObjHeightLabel.textContent = `${objectHeight} px`;
+            biconvexFocalLenLabel.textContent = `${focalLength} px`;
+        }
+
+        biconvexObjPosSlider.addEventListener('input', drawBiconvexSimulation);
+        biconvexObjHeightSlider.addEventListener('input', drawBiconvexSimulation);
+        biconvexFocalLenSlider.addEventListener('input', drawBiconvexSimulation);
+        drawBiconvexSimulation();
+    }
+
+
+    // ===================================================
+    // --- COMIENZA SECCIÓN 4: LENTE BICÓNCAVA (NUEVA) ---
+    // ===================================================
+
+    // --- SECCIÓN 4.1: PARTES LENTE BICÓNCAVA ---
+    const biconcavoPartsCanvas = document.getElementById('biconcavoPartsCanvas');
+    if (biconcavoPartsCanvas) {
+        const partsCtx = biconcavoPartsCanvas.getContext('2d');
+        const p_axis = biconcavoPartsCanvas.height / 2;
+        const c_x = biconcavoPartsCanvas.width / 2;
+        const f_len = -150; // Negativo para divergente
+
+        drawPrincipalAxis(partsCtx, biconcavoPartsCanvas, p_axis);
+        drawBiconcaveLens(partsCtx, c_x, p_axis, biconcavoPartsCanvas.height * 0.9);
+        drawPoint(partsCtx, "F (Foco Obj. Virtual)", c_x + f_len, p_axis, 'blue');
+        drawPoint(partsCtx, "F' (Foco Img. Virtual)", c_x - f_len, p_axis, 'red'); // Invertido para lentes divergentes
+        drawPoint(partsCtx, 'O (Centro Óptico)', c_x, p_axis, 'black');
+    }
+
+    // --- SECCIÓN 4.2: RAYO BICÓNCAVO 1 (PARALELO -> FOCO) ---
+    const biconcavoRay1Canvas = document.getElementById('biconcavoRay1Canvas');
+    if (biconcavoRay1Canvas) {
+        const ray1Ctx = biconcavoRay1Canvas.getContext('2d');
+        const p_axis = biconcavoRay1Canvas.height / 2;
+        const c_x = biconcavoRay1Canvas.width / 2;
+        const f_len = -150;
+        const obj_pos = -250;
+        const obj_h = 80;
+
+        const focusX_near = c_x + f_len; // f_len es negativo
+
+        drawPrincipalAxis(ray1Ctx, biconcavoRay1Canvas, p_axis);
+        drawBiconcaveLens(ray1Ctx, c_x, p_axis, biconcavoRay1Canvas.height * 0.9);
+        drawPoint(ray1Ctx, "F'", focusX_near, p_axis, 'red');
+        drawArrow(ray1Ctx, c_x + obj_pos, p_axis, c_x + obj_pos, p_axis - obj_h, 'green');
+
+        const objX = c_x + obj_pos;
+        const objY = p_axis - obj_h;
+
+        drawArrow(ray1Ctx, objX, objY, c_x, objY, 'red'); // Incidente
+        drawArrow(ray1Ctx, c_x, objY, focusX_near, p_axis, 'red', true); // Virtual
+        drawRayLine(ray1Ctx, c_x, objY, focusX_near, p_axis, 'red', false, 0); // Refractado
+    }
+
+    // --- SECCIÓN 4.3: RAYO BICÓNCAVO 2 (FOCO -> PARALELO) ---
+    const biconcavoRay2Canvas = document.getElementById('biconcavoRay2Canvas');
+    if (biconcavoRay2Canvas) {
+        const ray2Ctx = biconcavoRay2Canvas.getContext('2d');
+        const p_axis = biconcavoRay2Canvas.height / 2;
+        const c_x = biconcavoRay2Canvas.width / 2;
+        const f_len = -150;
+        const obj_pos = -250;
+        const obj_h = 80;
+
+        const focusX_far = c_x - f_len; // f_len es negativo, así que esto es a la derecha
+
+        drawPrincipalAxis(ray2Ctx, biconcavoRay2Canvas, p_axis);
+        drawBiconcaveLens(ray2Ctx, c_x, p_axis, biconcavoRay2Canvas.height * 0.9);
+        drawPoint(ray2Ctx, "F", focusX_far, p_axis, 'blue');
+        drawArrow(ray2Ctx, c_x + obj_pos, p_axis, c_x + obj_pos, p_axis - obj_h, 'green');
+
+        const objX = c_x + obj_pos;
+        const objY = p_axis - obj_h;
+
+        let m = (objY - p_axis) / (objX - focusX_far);
+        let y_at_lens = m * (c_x - objX) + objY;
+
+        drawArrow(ray2Ctx, objX, objY, c_x, y_at_lens, 'blue'); // Incidente
+        drawArrow(ray2Ctx, c_x, y_at_lens, focusX_far, p_axis, 'blue', true); // Virtual
+        drawArrow(ray2Ctx, c_x, y_at_lens, biconcavoRay2Canvas.width, y_at_lens, 'blue'); // Refractado
+    }
+
+    // --- SECCIÓN 4.4: RAYO BICÓNCAVO 3 (CENTRO) ---
+    const biconcavoRay3Canvas = document.getElementById('biconcavoRay3Canvas');
+    if (biconcavoRay3Canvas) {
+        const ray3Ctx = biconcavoRay3Canvas.getContext('2d');
+        const p_axis = biconcavoRay3Canvas.height / 2;
+        const c_x = biconcavoRay3Canvas.width / 2;
+        const obj_pos = -250;
+        const obj_h = 80;
+
+        drawPrincipalAxis(ray3Ctx, biconcavoRay3Canvas, p_axis);
+        drawBiconcaveLens(ray3Ctx, c_x, p_axis, biconcavoRay3Canvas.height * 0.9);
+        drawPoint(ray3Ctx, 'O', c_x, p_axis, 'black');
+        drawArrow(ray3Ctx, c_x + obj_pos, p_axis, c_x + obj_pos, p_axis - obj_h, 'green');
+
+        const objX = c_x + obj_pos;
+        const objY = p_axis - obj_h;
+
+        drawArrow(ray3Ctx, objX, objY, c_x, p_axis, 'purple'); // Incidente
+        drawRayLine(ray3Ctx, objX, objY, c_x, p_axis, 'purple', false, biconcavoRay3Canvas.width); // Extensión
+        drawRayLine(ray3Ctx, objX, objY, c_x, p_axis, 'purple', true, 0); // Extensión virtual hacia atrás
+    }
+
+    // --- SECCIÓN 4.5: SIMULACIÓN BICÓNCAVA ---
+    const biconcavoSimCanvas = document.getElementById('biconcavoSimCanvas');
+    const biconcavoObjPosSlider = document.getElementById('biconcavoObjectPosition');
+    const biconcavoObjHeightSlider = document.getElementById('biconcavoObjectHeight');
+    const biconcavoFocalLenSlider = document.getElementById('biconcavoFocalLength');
+    const biconcavoObjPosLabel = document.getElementById('biconcavoObjectPosLabel');
+    const biconcavoObjHeightLabel = document.getElementById('biconcavoObjectHeightLabel');
+    const biconcavoFocalLenLabel = document.getElementById('biconcavoFocalLengthLabel');
+
+    if (biconcavoSimCanvas) {
+        const simCtx = biconcavoSimCanvas.getContext('2d');
+        const principalAxis = biconcavoSimCanvas.height / 2;
+        const centerX = biconcavoSimCanvas.width / 2;
+
+        function drawBiconcavoSimulation() {
+            let objectPosition = parseFloat(biconcavoObjPosSlider.value);
+            let objectHeight = parseFloat(biconcavoObjHeightSlider.value);
+            let focalLength = parseFloat(biconcavoFocalLenSlider.value); // Negativo
+
+            simCtx.clearRect(0, 0, biconcavoSimCanvas.width, biconcavoSimCanvas.height);
+            drawPrincipalAxis(simCtx, biconcavoSimCanvas, principalAxis);
+            drawBiconcaveLens(simCtx, centerX, principalAxis, biconcavoSimCanvas.height * 0.95);
+            drawPoint(simCtx, "F'", centerX + focalLength, principalAxis, 'red'); // f es negativo
+            drawPoint(simCtx, 'F', centerX - focalLength, principalAxis, 'blue'); // f es negativo
+
+            // --- ECUACIÓN DE LENTES DELGADAS (misma que biconvexa) ---
+            let imagePosition = 1 / (1 / focalLength + 1 / objectPosition);
+            // Corrección de magnificación (quitamos el -)
+            let magnification = imagePosition / objectPosition;
+            let imageHeight = magnification * objectHeight;
+
+            let objX = centerX + objectPosition;
+            let imgX = centerX + imagePosition;
+            let imgY = principalAxis - imageHeight;
+
+            drawArrow(simCtx, objX, principalAxis, objX, principalAxis - objectHeight, 'green');
+            drawAllBiconcaveRays(simCtx, objX, principalAxis - objectHeight, imgX, imgY, centerX, principalAxis, focalLength);
+
+            // La imagen SIEMPRE es virtual (imagePosition < 0)
+            drawArrow(simCtx, imgX, principalAxis, imgX, imgY, 'orange', true);
+
+            biconcavoObjPosLabel.textContent = `${objectPosition} px`;
+            biconcavoObjHeightLabel.textContent = `${objectHeight} px`;
+            biconcavoFocalLenLabel.textContent = `${focalLength} px`;
+        }
+
+        biconcavoObjPosSlider.addEventListener('input', drawBiconcavoSimulation);
+        biconcavoObjHeightSlider.addEventListener('input', drawBiconcavoSimulation);
+        biconcavoFocalLenSlider.addEventListener('input', drawBiconcavoSimulation);
+        drawBiconcavoSimulation();
+    }
+
 };
 
 // ===============================================
@@ -329,6 +612,69 @@ function drawConvexMirror(ctx, vertexX, axisY) {
     ctx.stroke();
 }
 
+// --- ¡NUEVAS FUNCIONES PARA LENTES! ---
+
+function drawBiconvexLens(ctx, centerX, axisY, height) {
+    const lensHeight = height;
+    const lensWidth = 40;
+    const r = (lensHeight * lensHeight / 4 + lensWidth * lensWidth) / (2 * lensWidth);
+
+    // Curva derecha
+    ctx.beginPath();
+    ctx.arc(centerX - r + lensWidth, axisY, r, -Math.asin(lensHeight / (2 * r)), Math.asin(lensHeight / (2 * r)));
+    ctx.strokeStyle = 'black'; // <-- ¡CAMBIO AQUÍ!
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Curva izquierda
+    ctx.beginPath();
+    ctx.arc(centerX + r - lensWidth, axisY, r, Math.PI - Math.asin(lensHeight / (2 * r)), Math.PI + Math.asin(lensHeight / (2 * r)));
+    ctx.strokeStyle = 'black'; // <-- ¡CAMBIO AQUÍ!
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Línea central (para simplificar el trazado de rayos)
+    ctx.beginPath();
+    ctx.moveTo(centerX, axisY - lensHeight / 2);
+    ctx.lineTo(centerX, axisY + lensHeight / 2);
+    ctx.strokeStyle = 'rgba(0,0,0,0.3)'; // <-- CAMBIO AQUÍ (para que coincida)
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 2]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+}
+
+function drawBiconcaveLens(ctx, centerX, axisY, height) {
+    const lensHeight = height;
+    const lensWidth = 40;
+    const r = (lensHeight * lensHeight / 4 + lensWidth * lensWidth) / (2 * lensWidth);
+
+    // Curva derecha
+    ctx.beginPath();
+    ctx.arc(centerX + r, axisY, r, Math.PI - Math.asin(lensHeight / (2 * r)), Math.PI + Math.asin(lensHeight / (2 * r)));
+    ctx.strokeStyle = 'black'; // <-- ¡CAMBIO AQUÍ!
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Curva izquierda
+    ctx.beginPath();
+    ctx.arc(centerX - r, axisY, r, -Math.asin(lensHeight / (2 * r)), Math.asin(lensHeight / (2 * r)));
+    ctx.strokeStyle = 'black'; // <-- ¡CAMBIO AQUÍ!
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Línea central
+    ctx.beginPath();
+    ctx.moveTo(centerX, axisY - lensHeight / 2);
+    ctx.lineTo(centerX, axisY + lensHeight / 2);
+    ctx.strokeStyle = 'rgba(0,0,0,0.3)'; // <-- CAMBIO AQUÍ (para que coincida)
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 2]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+}
+// --- FIN NUEVAS FUNCIONES ---
+
 function drawPoint(ctx, label, x, y, color) {
     // No dibujar si está fuera del canvas
     if (x > ctx.canvas.width || x < 0) return;
@@ -360,6 +706,9 @@ function drawArrow(ctx, x1, y1, x2, y2, color, isVirtual = false) {
     // Cabeza de la flecha
     let headlen = 10;
     let angle = Math.atan2(y2 - y1, x2 - x1);
+    // Evitar dibujar flecha si la línea es un punto (causa NaN)
+    if (Math.abs(x1-x2) < 0.1 && Math.abs(y1-y2) < 0.1) return;
+
     ctx.lineTo(x2 - headlen * Math.cos(angle - Math.PI / 6), y2 - headlen * Math.sin(angle - Math.PI / 6));
     ctx.moveTo(x2, y2);
     ctx.lineTo(x2 - headlen * Math.cos(angle + Math.PI / 6), y2 - headlen * Math.sin(angle + Math.PI / 6));
@@ -431,6 +780,60 @@ function drawAllConvexRays(ctx, objX, objY, imgX, imgY, vertexX, principalAxis, 
     drawRayLine(ctx, vertexX, principalAxis, 0, y_reflected_edge_ray3, 'purple', false);
 }
 
+// --- ¡NUEVAS FUNCIONES DE TRAZADO DE RAYOS PARA LENTES! ---
+
+function drawAllBiconvexRays(ctx, objX, objY, imgX, imgY, centerX, principalAxis, f) {
+    const focusX_near = centerX - f;
+    const focusX_far = centerX + f;
+    const isVirtual = imgX < centerX;
+
+    // --- Rayo 1 (Rojo): Paralelo -> Foco Imagen (F') ---
+    drawRayLine(ctx, objX, objY, centerX, objY, 'red', false);
+    drawRayLine(ctx, centerX, objY, focusX_far, principalAxis, 'red', false, ctx.canvas.width);
+    if (isVirtual) {
+        drawRayLine(ctx, centerX, objY, imgX, imgY, 'red', true);
+    }
+
+    // --- Rayo 2 (Azul): Foco Objeto (F) -> Paralelo ---
+    let m2 = (objY - principalAxis) / (objX - focusX_near);
+    let y_at_lens = m2 * (centerX - objX) + objY;
+    drawRayLine(ctx, objX, objY, centerX, y_at_lens, 'blue', false);
+    drawRayLine(ctx, centerX, y_at_lens, ctx.canvas.width, y_at_lens, 'blue', false);
+    if (isVirtual) {
+        drawRayLine(ctx, centerX, y_at_lens, imgX, imgY, 'blue', true);
+    }
+
+    // --- Rayo 3 (Morado): Centro Óptico (O) -> Recto ---
+    drawRayLine(ctx, objX, objY, centerX, principalAxis, 'purple', false, ctx.canvas.width);
+    if (isVirtual) {
+        drawRayLine(ctx, centerX, principalAxis, imgX, imgY, 'purple', true);
+    }
+}
+
+function drawAllBiconcaveRays(ctx, objX, objY, imgX, imgY, centerX, principalAxis, f) {
+    // f es negativo
+    const focusX_near = centerX + f; // F' (izquierda)
+    const focusX_far = centerX - f; // F (derecha)
+
+    // --- Rayo 1 (Rojo): Paralelo -> "Desde" Foco F' ---
+    drawRayLine(ctx, objX, objY, centerX, objY, 'red', false);
+    drawRayLine(ctx, centerX, objY, focusX_near, principalAxis, 'red', true); // Punteada hacia el foco
+    drawRayLine(ctx, centerX, objY, focusX_near, principalAxis, 'red', false, 0); // Refractada
+
+    // --- Rayo 2 (Azul): "Hacia" Foco F -> Paralelo ---
+    let m2 = (objY - principalAxis) / (objX - focusX_far);
+    let y_at_lens = m2 * (centerX - objX) + objY;
+    drawRayLine(ctx, objX, objY, centerX, y_at_lens, 'blue', false); // Incidente
+    drawRayLine(ctx, centerX, y_at_lens, focusX_far, principalAxis, 'blue', true); // Punteada
+    drawRayLine(ctx, centerX, y_at_lens, ctx.canvas.width, y_at_lens, 'blue', false); // Refractada
+
+    // --- Rayo 3 (Morado): Centro Óptico (O) -> Recto ---
+    drawRayLine(ctx, objX, objY, centerX, principalAxis, 'purple', false, ctx.canvas.width);
+    drawRayLine(ctx, objX, objY, centerX, principalAxis, 'purple', true, 0); // Punteada hacia atrás
+}
+
+// --- FIN NUEVAS FUNCIONES DE TRAZADO ---
+
 function drawRayLine(ctx, x1, y1, x2, y2, color, isDashed, extendTo = null) {
     ctx.beginPath();
     ctx.moveTo(x1, y1);
@@ -438,16 +841,17 @@ function drawRayLine(ctx, x1, y1, x2, y2, color, isDashed, extendTo = null) {
     if (extendTo !== null) {
         let m = (y2 - y1) / (x2 - x1);
         if(Math.abs(x2 - x1) < 0.001) { // Evitar división por cero
-            m = Infinity;
+            // Línea vertical, no se puede extender horizontalmente
+            if (extendTo > x1) {
+                ctx.lineTo(x1, ctx.canvas.height);
+            } else {
+                ctx.lineTo(x1, 0);
+            }
+        } else {
+            let y_at_edge = m * (extendTo - x1) + y1;
+            ctx.lineTo(extendTo, y_at_edge);
         }
 
-        let y_at_edge;
-        if (m === Infinity) {
-            y_at_edge = (y2 > y1) ? ctx.canvas.height : -ctx.canvas.height; // Extender verticalmente
-        } else {
-            y_at_edge = m * (extendTo - x1) + y1;
-        }
-        ctx.lineTo(extendTo, y_at_edge);
     } else {
         ctx.lineTo(x2, y2);
     }
